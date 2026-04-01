@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpendWise – Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="light-mode">
+
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="url(#lg1)"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#7C6FED"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs></svg>
+        </div>
+        <span class="logo-text">SpendWise</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose">&#x2715;</button>
+    </div>
+
+    <nav class="nav-section">
+      <p class="nav-label">Menu</p>
+      <ul class="nav-list">
+        <li class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          Dashboard
+        </li>
+        <li class="nav-item" data-page="transactions">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          Transactions
+        </li>
+        <li class="nav-item" data-page="insights">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 21H4a1 1 0 01-1-1V3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 14l4-4 4 4 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Insights
+        </li>
+        <li class="nav-item" data-page="updates">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          Updates
+        </li>
+        <li class="nav-item" data-page="chat">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          Chat
+          <span class="badge">20</span>
+        </li>
+      </ul>
+    </nav>
+
+    <nav class="nav-section">
+      <p class="nav-label">General</p>
+      <ul class="nav-list">
+        <li class="nav-item" data-page="settings">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          Settings
+        </li>
+        <li class="nav-item" data-page="help">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+          </span>
+          Help Desk
+        </li>
+        <li class="nav-item" data-page="integration">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          Integration
+        </li>
+        <li class="nav-item" data-page="feedback">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          Feedback
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-mini">
+        <div class="avatar avatar-sm">S</div>
+        <div class="user-mini-info">
+          <span class="user-mini-name"> Sravya</span>
+          <span class="user-mini-role" id="sidebarRole">Admin</span>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  
+  <main class="main" id="main">
+
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="page-title" id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Search anything..." id="globalSearch" />
+          
+        </div>
+        <div class="role-wrap">
+          <select id="roleSelect" class="role-select">
+            <option value="admin">Admin</option>
+            <option value="viewer">Viewer</option>
+          </select>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">S</div>
+          <div class="user-info">
+            <span class="user-name">Sravya</span>
+            <span class="user-role" id="roleLabel">Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+   
+    <section class="page active" id="page-dashboard">
+      <div class="page-inner">
+
+   
+        <div class="greeting">
+          <h2 class="greeting-title">Good Morning, Sravya 👋</h2>
+          <p class="greeting-sub">Here's an overview of your financial health and recent activity.</p>
+        </div>
+
+   
+        <div class="cards-row" id="summaryCards">
+          <div class="card summary-card">
+            <div class="card-icon" style="background:linear-gradient(135deg,#7C6FED,#4F46E5)">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z" stroke="#fff" stroke-width="1.8"/></svg>
+            </div>
+            <div class="card-body">
+              <p class="card-label">Total Balance</p>
+              <h3 class="card-value" id="totalBalance">$15,340</h3>
+              <span class="card-trend up">↑ 5.2%</span>
+            </div>
+            <button class="card-more">•••</button>
+          </div>
+
+          <div class="card summary-card">
+            <div class="card-icon" style="background:linear-gradient(135deg,#F97316,#EF4444)">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 8v4l3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="card-body">
+              <p class="card-label">Monthly Income</p>
+              <h3 class="card-value" id="totalIncome">$3,200</h3>
+              <span class="card-trend up">↑ 3.1%</span>
+            </div>
+            <button class="card-more">•••</button>
+          </div>
+
+          <div class="card summary-card">
+            <div class="card-icon" style="background:linear-gradient(135deg,#EC4899,#F43F5E)">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M12 11v6M9 14l3-3 3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="card-body">
+              <p class="card-label">Monthly Expenses</p>
+              <h3 class="card-value" id="totalExpenses">$2,475</h3>
+              <span class="card-trend down">↓ 1.8%</span>
+            </div>
+            <button class="card-more">•••</button>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <!-- Line Chart -->
+          <div class="card chart-card wide">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Transactions Overview</h3>
+                <div class="chart-total">
+                  <span class="chart-big">$45,567<span class="chart-dec">.00</span></span>
+                  <span class="card-trend up">↑ 4.9%</span>
+                </div>
+              </div>
+              <div class="chart-controls">
+                <div class="tab-group">
+                  <button class="tab-btn" data-tab="monthly" id="tabMonthly">Monthly</button>
+                  <button class="tab-btn active" data-tab="yearly" id="tabYearly">• Yearly</button>
+                </div>
+                <div class="chart-legend">
+                  <span class="legend-dot" style="background:#4F46E5"></span> Earning
+                  <span class="legend-dot" style="background:#6EE7B7;margin-left:10px"></span> Spending
+                  <span class="legend-dot" style="background:#A7F3D0;margin-left:10px"></span> Savings
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="lineChart"></canvas>
+            </div>
+          </div>
+
+      
+          <div class="card chart-card narrow">
+            <h3 class="chart-title">Spending Breakdown</h3>
+            <div class="chart-wrap donut-wrap">
+              <canvas id="donutChart"></canvas>
+            </div>
+            <ul class="donut-legend" id="donutLegend"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h3 class="section-title">Recent Transactions</h3>
+            <button class="link-btn" data-goto="transactions">View All →</button>
+          </div>
+          <div id="recentTxList"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="page" id="page-transactions">
+      <div class="page-inner">
+        <div class="section-header">
+          <h2 class="section-title">All Transactions</h2>
+          <div class="tx-controls">
+            <div class="search-wrap small">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input type="text" placeholder="Search transactions..." id="txSearch" />
+            </div>
+            <select id="txCategoryFilter" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+            <select id="txTypeFilter" class="filter-select">
+              <option value="">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="txSort" class="filter-select">
+              <option value="date-desc">Date ↓</option>
+              <option value="date-asc">Date ↑</option>
+              <option value="amount-desc">Amount ↓</option>
+              <option value="amount-asc">Amount ↑</option>
+            </select>
+            <!-- Admin only -->
+            <button class="btn-primary admin-only" id="addTxBtn">+ Add Transaction</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th class="admin-only">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="txEmpty" style="display:none">
+              <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="var(--border)" stroke-width="2"/><path d="M25 40h30M40 25v30" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/></svg>
+              <p>No transactions found</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-insights">
+      <div class="page-inner">
+        <div class="greeting">
+          <h2 class="greeting-title">Insights</h2>
+          <p class="greeting-sub">Smart analytics to understand your spending habits.</p>
+        </div>
+
+        <div class="cards-row" id="insightCards">
+          <div class="card insight-card">
+            <div class="insight-icon" style="background:linear-gradient(135deg,#7C6FED,#4F46E5)">🏆</div>
+            <p class="card-label">Top Spending Category</p>
+            <h3 class="card-value" id="topCategory">Shopping</h3>
+          </div>
+          <div class="card insight-card">
+            <div class="insight-icon" style="background:linear-gradient(135deg,#F97316,#EF4444)">📅</div>
+            <p class="card-label">Total This Month</p>
+            <h3 class="card-value" id="thisMonthTotal">$2,475</h3>
+          </div>
+          <div class="card insight-card">
+            <div class="insight-icon" style="background:linear-gradient(135deg,#10B981,#059669)">📊</div>
+            <p class="card-label">vs Last Month</p>
+            <h3 class="card-value" id="vsLastMonth">-$310</h3>
+            <span class="card-trend down" id="vsLastMonthTrend">↓ 11.1%</span>
+          </div>
+          <div class="card insight-card">
+            <div class="insight-icon" style="background:linear-gradient(135deg,#EC4899,#F43F5E)">💰</div>
+            <p class="card-label">Avg. Daily Spend</p>
+            <h3 class="card-value" id="avgDailySpend">$82.50</h3>
+          </div>
+        </div>
+
+      
+        <div class="card">
+          <h3 class="section-title" style="margin-bottom:20px">Category Breakdown</h3>
+          <div id="categoryBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-updates">
+      <div class="page-inner"><div class="placeholder-page"><h2>Updates</h2><p>Notification center coming soon.</p></div></div>
+    </section>
+    <section class="page" id="page-chat">
+      <div class="page-inner"><div class="placeholder-page"><h2>Chat</h2><p>Messaging feature coming soon.</p></div></div>
+    </section>
+    <section class="page" id="page-settings">
+      <div class="page-inner"><div class="placeholder-page"><h2>Settings</h2><p>Preferences panel coming soon.</p></div></div>
+    </section>
+    <section class="page" id="page-help">
+      <div class="page-inner"><div class="placeholder-page"><h2>Help Desk</h2><p>Support resources coming soon.</p></div></div>
+    </section>
+    <section class="page" id="page-integration">
+      <div class="page-inner"><div class="placeholder-page"><h2>Integration</h2><p>Connect external services here.</p></div></div>
+    </section>
+    <section class="page" id="page-feedback">
+      <div class="page-inner"><div class="placeholder-page"><h2>Feedback</h2><p>Share your thoughts with us.</p></div></div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="txModal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Transaction</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editTxId" />
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="txDesc" placeholder="e.g. Netflix Subscription" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Amount ($)</label>
+            <input type="number" id="txAmount" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="txType">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="txCategory">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="txDate" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn-primary" id="modalSave">Save Transaction</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
