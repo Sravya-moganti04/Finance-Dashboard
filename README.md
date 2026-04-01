@@ -76,7 +76,7 @@ This project was built as part of a frontend evaluation assignment to demonstrat
 1. Clone the repository
 
    ```
-   git clone https://github.com/your-username/finance-dashboard-ui.git
+   git clone https://github.com/Sravya-moganti04/Finance-Dashboard
    ```
 
 2. Open the project folder
